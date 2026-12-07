@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090a13"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="TonesZ"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>TonesZ — Music Intelligence</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#090a13;--panel:#111321;--panel2:#171a2c;--line:#292d45;--text:#f4f2ff;--muted:#9296b3;--cyan:#62f1dc;--pink:#fa79c8;--violet:#a18aff;--gold:#ffd37b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#28204a 0,transparent 38%),radial-gradient(ellipse at 95% 30%,#123b42 0,transparent 30%),var(--bg);color:var(--text);font-family:Manrope, sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:linear-gradient(transparent 97%,#fff 100%),linear-gradient(90deg,transparent 97%,#fff 100%);background-size:48px 48px;mask-image:linear-gradient(to bottom,#000,transparent 75%)}
+header{height:76px;border-bottom:1px solid #ffffff15;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,72px);backdrop-filter:blur(20px);position:sticky;top:0;background:#090a13c9;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:21px;letter-spacing:-1px}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--violet),var(--pink));display:grid;place-items:center;color:#10121d;font-size:20px;box-shadow:0 0 28px #62f1dc44}.brand span:last-child{color:var(--cyan)}
+.status{font:11px 'DM Mono';color:var(--cyan);border:1px solid #62f1dc44;border-radius:30px;padding:8px 12px;letter-spacing:1px}
+main{max-width:1180px;margin:auto;padding:48px 22px 70px}.eyebrow{color:var(--cyan);font:11px 'DM Mono';letter-spacing:2.5px;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.02;letter-spacing:-3px;margin:14px 0 14px;max-width:750px}h1 em{font-style:normal;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));-webkit-background-clip:text;color:transparent}
+.sub{color:var(--muted);line-height:1.7;max-width:670px;font-size:15px}.topgrid{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;margin-top:35px}
+.panel{background:linear-gradient(145deg,#171a2cdd,#101220ee);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 20px 70px #0004;position:relative;overflow:hidden}.panel:after{content:"";position:absolute;width:220px;height:220px;right:-140px;top:-140px;border-radius:50%;background:#a18aff12;filter:blur(5px);pointer-events:none}
+.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.panelhead h2{font-size:15px;margin:0}.mini{font:10px 'DM Mono';color:var(--muted);letter-spacing:1px}
+.drop{border:1px dashed #555b7c;border-radius:17px;padding:26px 18px;text-align:center;background:#0c0e1b99;transition:.2s;cursor:pointer}.drop.drag{border-color:var(--cyan);background:#62f1dc12}.uploadicon{font-size:30px;color:var(--cyan);margin-bottom:8px}.drop strong{display:block;font-size:14px}.drop p{color:var(--muted);font-size:12px;margin:8px 0 14px}
+.btn{border:0;border-radius:12px;padding:12px 17px;font:700 12px Manrope;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}.primary{background:linear-gradient(100deg,var(--cyan),#9fffe9);color:#08151a}.secondary{background:#242840;color:var(--text);border:1px solid #424865}.record{background:linear-gradient(100deg,#fa79c8,#b28cff);color:#1a1020}.actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.recordrow{display:flex;align-items:center;justify-content:space-between;padding:16px 2px 0}.recordrow small{color:var(--muted);font-size:11px}.recstate{font:11px 'DM Mono';color:var(--pink)}
+.wavebox{height:76px;display:flex;align-items:center;gap:3px;justify-content:center;margin-top:10px;opacity:.85}.wavebox i{width:3px;border-radius:5px;background:linear-gradient(to top,var(--violet),var(--cyan));height:var(--h);animation:pulse 1s ease-in-out infinite alternate;animation-delay:var(--d)}@keyframes pulse{to{transform:scaleY(.35);opacity:.6}}
+.fileline{font-size:11px;color:var(--muted);margin-top:13px;min-height:16px;text-align:center}
+.info-list{display:grid;gap:15px}.infoitem{display:flex;gap:13px;align-items:flex-start}.ic{width:34px;height:34px;flex:none;border-radius:11px;background:#62f1dc16;color:var(--cyan);display:grid;place-items:center}.infoitem b{font-size:12px;display:block;margin:1px 0 4px}.infoitem span{font-size:11px;color:var(--muted);line-height:1.5}
+.progress{height:5px;background:#292d45;border-radius:9px;overflow:hidden;margin-top:17px;display:none}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--pink));transition:width .2s}
+#results{margin-top:25px;display:none}.resulttop{display:flex;justify-content:space-between;align-items:end;margin-bottom:15px}.resulttop h2{margin:5px 0 0;font-size:22px}.resultgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.metric{background:#111321;border:1px solid var(--line);border-radius:18px;padding:20px}.metric label{font:10px 'DM Mono';letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}.big{font-size:35px;font-weight:800;letter-spacing:-2px;margin:8px 0 3px}.big.accent{color:var(--cyan)}.metric small{font-size:11px;color:var(--muted)}
+.section{margin-top:17px;background:#111321;border:1px solid var(--line);border-radius:18px;padding:20px}.section h3{font-size:13px;margin:0 0 16px}.chords{display:flex;flex-wrap:wrap;gap:9px}.chord{min-width:76px;padding:12px 13px;border:1px solid #444967;background:#1a1e32;border-radius:12px;text-align:center}.chord b{display:block;font-size:18px;color:var(--cyan)}.chord small{font:9px 'DM Mono';color:var(--muted)}
+.timeline{display:flex;gap:3px;height:12px;border-radius:10px;overflow:hidden;margin:12px 0}.timeline span{background:linear-gradient(90deg,var(--violet),var(--cyan));min-width:2px;opacity:.85}.legend{display:flex;justify-content:space-between;color:var(--muted);font:10px 'DM Mono'}
+.notes{display:flex;flex-wrap:wrap;gap:7px}.note{padding:7px 10px;border-radius:9px;background:#22263c;color:#e5e4f4;font:11px 'DM Mono';border:1px solid #343a57}
+table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;color:var(--muted);font:10px 'DM Mono';padding:9px;border-bottom:1px solid var(--line)}td{padding:10px 9px;border-bottom:1px solid #ffffff0c}td:first-child{color:var(--cyan);font-weight:700}.confidence{color:var(--gold)}
+.disclaimer{font-size:10px;color:var(--muted);line-height:1.6;margin-top:15px}.footer{text-align:center;color:#666b88;font:10px 'DM Mono';margin-top:40px;letter-spacing:1px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#252941;border:1px solid #555b7c;padding:12px 17px;border-radius:12px;font-size:12px;display:none;z-index:9}
+@media(max-width:780px){.topgrid{grid-template-columns:1fr}.resultgrid{grid-template-columns:1fr 1fr}h1{letter-spacing:-2px}.panel{padding:19px}}@media(max-width:480px){main{padding:34px 14px}.resultgrid{grid-template-columns:1fr 1fr}.metric{padding:14px}.big{font-size:29px}.resulttop{align-items:start;gap:10px;flex-direction:column}}
+
+/* Mobile-first refinements + install experience */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{padding-bottom:env(safe-area-inset-bottom)}
+button,input{font:inherit}.btn{min-height:44px;touch-action:manipulation}.install-btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(100deg,var(--cyan),#9fffe9);color:#08151a;border:0;border-radius:12px;padding:10px 14px;font:800 12px Manrope;cursor:pointer;min-height:42px;white-space:nowrap}
+.install-btn:active,.btn:active{transform:scale(.98)}.install-help{display:none;position:fixed;inset:0;background:#000a;z-index:20;align-items:flex-end;justify-content:center;padding:14px}.install-help.show{display:flex}.install-card{width:min(100%,480px);background:#171a2c;border:1px solid #424865;border-radius:22px;padding:22px;box-shadow:0 20px 80px #0009}.install-card h3{margin:0 0 10px}.install-card p{font-size:13px;line-height:1.6;color:var(--muted)}.install-card .btn{width:100%;margin-top:8px}
+.tablewrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}#details{min-width:480px}
+@media(max-width:600px){header{height:auto;min-height:64px;padding:10px 14px;gap:10px}.brand{font-size:19px;gap:8px}.logo{width:32px;height:32px}.status{display:none}header:after{content:none}main{padding:28px 13px 44px}.eyebrow{font-size:9px;letter-spacing:1.5px}h1{font-size:clamp(34px,10vw,48px);letter-spacing:-1.8px;line-height:1.04;margin-top:12px}.sub{font-size:13px;line-height:1.6}.topgrid{margin-top:22px;gap:14px}.panel{padding:16px;border-radius:18px}.panelhead{margin-bottom:15px}.panelhead h2{font-size:13px}.mini{font-size:9px}.drop{padding:22px 12px}.drop strong{font-size:13px}.drop p{font-size:11px}.actions{gap:8px}.actions .btn{flex:1 1 130px;padding:12px 10px;font-size:11px}.recordrow{gap:8px}.recordrow small{font-size:9px}.wavebox{height:55px}.info-list{gap:12px}.infoitem{gap:10px}.infoitem b{font-size:11px}.infoitem span{font-size:10px}.resultgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric{padding:12px;border-radius:14px;min-width:0}.metric label{font-size:8px;letter-spacing:1px}.big{font-size:27px;letter-spacing:-1px}.metric small{font-size:9px}.section{padding:14px;border-radius:14px}.resulttop h2{font-size:19px}.chord{min-width:65px;padding:10px 9px}.chord b{font-size:16px}.footer{font-size:9px;margin-top:28px}.install-btn{font-size:11px;padding:9px 11px}}
+@media(max-width:360px){.brand{font-size:17px}.install-btn{font-size:10px;padding:8px}.resultgrid{grid-template-columns:1fr 1fr}.big{font-size:24px}}
+@media(hover:none){.btn:hover{transform:none}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">♫</div><div>Tones<span>Z</span></div></div><button class="install-btn" id="installBtn" type="button">⬇ INSTALAR APP</button></header>
+<main>
+<div class="eyebrow">LABORATÓRIO DE INTELIGÊNCIA MUSICAL</div>
+<h1>Descubra a <em>estrutura</em><br>por trás do som.</h1>
+<p class="sub">Envie uma gravação ou registre um trecho musical. O TonesZ analisa frequências, notas, acordes e estima a tonalidade e o campo harmônico da composição.</p>
+<div class="topgrid">
+<section class="panel">
+<div class="panelhead"><h2>01 / Entrada de áudio</h2><span class="mini">30 SEG — 10 MIN</span></div>
+<div class="drop" id="drop">
+<div class="uploadicon">⇧</div><strong>Arraste seu áudio para cá</strong><p>ou selecione um arquivo do seu dispositivo</p>
+<div class="actions"><button class="btn primary" id="choose">IMPORTAR ÁUDIO</button><input id="file" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac,.flac" hidden></div>
+</div>
+<div class="recordrow"><small>OU GRAVE DIRETAMENTE</small><span class="recstate" id="recstate">● PRONTO PARA GRAVAR</span></div>
+<div class="wavebox" id="wave"></div>
+<div class="actions"><button class="btn record" id="record">● INICIAR GRAVAÇÃO</button><button class="btn secondary" id="stop" disabled>ENCERRAR</button></div>
+<div class="fileline" id="filename">Nenhum áudio selecionado</div>
+<div class="progress" id="progress"><span id="bar"></span></div>
+<div class="actions" style="margin-top:15px"><button class="btn primary" id="analyze" disabled>✦ ANALISAR COMPOSIÇÃO</button><button class="btn secondary" id="play" disabled>▶ OUVIR</button></div>
+<audio id="audio" controls style="width:100%;height:30px;margin-top:12px;display:none"></audio>
+</section>
+<aside class="panel">
+<div class="panelhead"><h2>02 / O que será analisado</h2><span class="mini">ENGINE V1.0</span></div>
+<div class="info-list">
+<div class="infoitem"><div class="ic">♬</div><div><b>Detecção de notas</b><span>Estimativa das classes de notas presentes no áudio por análise espectral.</span></div></div>
+<div class="infoitem"><div class="ic">⌁</div><div><b>Reconhecimento de acordes</b><span>Busca de tríades maiores, menores, diminutas e inversões aproximadas ao longo do tempo.</span></div></div>
+<div class="infoitem"><div class="ic">◎</div><div><b>Tonalidade e campo harmônico</b><span>Estimativa de tonalidade maior ou menor e seus sete acordes diatônicos.</span></div></div>
+<div class="infoitem"><div class="ic">◷</div><div><b>Linha do tempo musical</b><span>Visualização dos acordes detectados e dos momentos em que aparecem.</span></div></div>
+</div>
+<p class="disclaimer">Dica: gravações limpas, com instrumentos afinados e pouca sobreposição, tendem a gerar resultados melhores. A análise deste protótipo é estimativa baseada em DSP no navegador, não uma transcrição profissional perfeita.</p>
+</aside></div>
+<section id="results">
+<div class="resulttop"><div><div class="eyebrow">03 / RESULTADO DA ANÁLISE</div><h2>Assinatura musical detectada</h2></div><button class="btn secondary" id="export">↓ EXPORTAR RELATÓRIO</button></div>
+<div class="resultgrid">
+<div class="metric"><label>Tonalidade provável</label><div class="big accent" id="key">—</div><small id="keydetail">Aguardando análise</small></div>
+<div class="metric"><label>Campo harmônico</label><div class="big" id="mode">—</div><small>Modo estimado</small></div>
+<div class="metric"><label>Confiança estimada</label><div class="big" id="conf">—</div><small id="confdetail">Consistência do perfil tonal</small></div>
+</div>
+<div class="section"><h3>CAMPO HARMÔNICO — 7 GRAUS</h3><div class="chords" id="scale"></div></div>
+<div class="section"><h3>SEQUÊNCIA DE ACORDES / LINHA DO TEMPO</h3><div class="chords" id="chords"></div><div class="timeline" id="timeline"></div><div class="legend"><span>INÍCIO</span><span>PROGRESSÃO DO ÁUDIO</span><span>FIM</span></div></div>
+<div class="section"><h3>NOTAS MUSICAIS DETECTADAS</h3><div class="notes" id="notes"></div><p class="disclaimer">As notas exibidas são classes de altura encontradas com maior presença espectral. Em áudio polifônico, harmônicos de um instrumento podem ser confundidos com notas fundamentais.</p></div>
+<div class="section"><h3>DETALHAMENTO POR TRECHO</h3><div class="tablewrap"><table><thead><tr><th>TEMPO</th><th>ACORDE ESTIMADO</th><th>NOTAS DO ACORDE</th><th>CONFIANÇA</th></tr></thead><tbody id="details"></tbody></table></div></div>
+<p class="disclaimer">Este resultado é uma hipótese computacional. A tonalidade pode ser ambígua em músicas modais, com modulações, empréstimos harmônicos, afinações alternativas ou mistura intensa de instrumentos.</p>
+</section>
+<div class="footer">TONESZ · MUSIC INTELLIGENCE · PROTÓTIPO INTERATIVO</div>
+</main><div class="toast" id="toast"></div>
+<div class="install-help" id="installHelp" role="dialog" aria-modal="true" aria-labelledby="installTitle"><div class="install-card"><h3 id="installTitle">Instalar o TonesZ</h3><p id="installText">Adicione o TonesZ à tela inicial para abrir como aplicativo.</p><button class="btn primary" id="closeInstall">ENTENDI</button></div></div>
+<script>
+const $=id=>document.getElementById(id), names=['Dó','Dó♯','Ré','Ré♯','Mi','Fá','Fá♯','Sol','Sol♯','Lá','Lá♯','Si'], sharp=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+let audioBlob=null, audioBuffer=null, recorder=null, chunks=[], stream=null, recStart=0, recTimer=null, report=null;
+const wave=$('wave');for(let i=0;i<46;i++){let e=document.createElement('i');e.style.setProperty('--h',(12+Math.random()*55)+'px');e.style.setProperty('--d',(Math.random()*.8)+'s');wave.append(e)}
+function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',3300)}
+function setAudio(blob,name){audioBlob=blob;audioBuffer=null;$('filename').textContent=name+' · '+(blob.size/1048576).toFixed(2)+' MB';$('analyze').disabled=false;$('play').disabled=false;$('audio').src=URL.createObjectURL(blob);$('audio').style.display='block';$('results').style.display='none'}
+$('choose').onclick=()=>$('file').click();
+$('file').onchange=e=>{let f=e.target.files[0];if(f)setAudio(f,f.name)};
+$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('drag')};$('drop').ondragleave=()=>$('drop').classList.remove('drag');
+$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('drag');let f=e.dataTransfer.files[0];if(f&&f.type.startsWith('audio/'))setAudio(f,f.name);else toast('Selecione um arquivo de áudio válido.')};
+$('play').onclick=()=>$('audio').play();
+$('record').onclick=async()=>{
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});chunks=[];recorder=new MediaRecorder(stream);recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=()=>{let b=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});setAudio(b,'Gravação do microfone');stream.getTracks().forEach(t=>t.stop());stream=null};recorder.start();recStart=Date.now();$('record').disabled=true;$('stop').disabled=false;$('recstate').textContent='● GRAVANDO';recTimer=setInterval(()=>{let s=Math.floor((Date.now()-recStart)/1000);$('filename').textContent='Gravando · '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' / 10:00';if(s>=600)stopRec()},300);
+ }catch(e){toast('Não foi possível acessar o microfone. Verifique a permissão e use HTTPS ou localhost.')}
+};
+function stopRec(){if(recorder&&recorder.state!=='inactive')recorder.stop();clearInterval(recTimer);$('record').disabled=false;$('stop').disabled=true;$('recstate').textContent='● GRAVAÇÃO FINALIZADA'}
+$('stop').onclick=stopRec;
+const A4=440;
+function freqToMidi(f){return 69+12*Math.log2(f/A4)}
+function analyzeBuffer(buf){
+ const sr=buf.sampleRate, ch=buf.numberOfChannels, len=buf.length, mono=new Float32Array(len);
+ for(let c=0;c<ch;c++){let d=buf.getChannelData(c);for(let i=0;i<len;i++)mono[i]+=d[i]/ch}
+ const frame= Math.pow(2,Math.ceil(Math.log2(Math.floor(sr*.093)))); // FFT frame ~93ms
+ const hop=Math.floor(frame*.65), frames=[], global=new Float64Array(12);
+ let totalFrames=Math.floor((len-frame)/hop), strideFrames=Math.max(1,Math.ceil(totalFrames/900));
+ for(let k=0;k<totalFrames;k+=strideFrames){
+  let start=k*hop, re=new Float64Array(frame), im=new Float64Array(frame), rms=0;
+  for(let i=0;i<frame;i++){let v=mono[start+i]||0;let w=.5-.5*Math.cos(2*Math.PI*i/(frame-1));re[i]=v*w;rms+=v*v}
+  rms=Math.sqrt(rms/frame);if(rms<.0008)continue;
+  // iterative radix-2 FFT
+  for(let i=1,j=0;i<frame;i++){let bit=frame>>1;for(;j&bit;bit>>=1)j^=bit;j^=bit;if(i<j){[re[i],re[j]]=[re[j],re[i]]}}
+  for(let size=2;size<=frame;size*=2){let ang=-2*Math.PI/size, wr0=Math.cos(ang),wi0=Math.sin(ang);for(let i=0;i<frame;i+=size){let wr=1,wi=0;for(let j=0;j<size/2;j++){let u=i+j,v=i+j+size/2,tr=wr*re[v]-wi*im[v],ti=wr*im[v]+wi*re[v];re[v]=re[u]-tr;im[v]=im[u]-ti;re[u]+=tr;im[u]+=ti;let nw=wr*wr0-wi*wi0;wi=wr*wi0+wi*wr0;wr=nw}}}
+  let chroma=new Float64Array(12), peaks=[];
+  for(let b=2;b<frame/2;b++){let mag=Math.hypot(re[b],im[b]);if(mag<.00001)continue;let hz=b*sr/frame;if(hz<55||hz>1800)continue;let midi=freqToMidi(hz),pc=((Math.round(midi)%12)+12)%12;let weight=mag/(1+Math.max(0,Math.log2(hz/220))*.45);chroma[pc]+=weight;if(mag>.0004)peaks.push({hz,mag,midi,pc})}
+  // Harmonic weighting to favor fundamentals less than overtones
+  let sum=chroma.reduce((a,b)=>a+b,0);if(!sum)continue;for(let p=0;p<12;p++){chroma[p]/=sum;global[p]+=chroma[p]}
+  frames.push({time:start/sr,chroma,rms});
+ }
+ return {frames,global,sr,duration:len/sr};
+}
+const major=[6.35,2.23,3.48,2.33,4.38,4.09,2.52,5.19,2.39,3.66,2.29,2.88],minor=[6.33,2.68,3.52,5.38,2.60,3.53,2.54,4.75,3.98,2.69,3.34,3.17];
+function rotate(arr,n){return arr.map((_,i)=>arr[(i-n+12)%12])}
+function corr(a,b){let am=a.reduce((x,y)=>x+y,0)/12,bm=b.reduce((x,y)=>x+y,0)/12,num=0,da=0,db=0;for(let i=0;i<12;i++){let x=a[i]-am,y=b[i]-bm;num+=x*y;da+=x*x;db+=y*y}return num/Math.sqrt((da*db)||1)}
+const chordDefs=[{suffix:'',ints:[0,4,7],label:'maior'},{suffix:'m',ints:[0,3,7],label:'menor'},{suffix:'dim',ints:[0,3,6],label:'diminuto'},{suffix:'aug',ints:[0,4,8],label:'aumentado'}];
+function bestChord(ch){let best=null;for(let r=0;r<12;r++)for(let d of chordDefs){let score=d.ints.reduce((s,i)=>s+ch[(r+i)%12],0)/3;let outside=ch.reduce((s,v,i)=>s+(d.ints.includes((i-r+12)%12)?0:v),0);score-=outside*.22;if(!best||score>best.score)best={root:r,def:d,score}}return best}
+function runAnalysis(data){
+ let frames=data.frames;if(frames.length<8)throw Error('Áudio muito curto ou sem sinal musical detectável.');
+ let total=data.global, candidates=[];
+ for(let root=0;root<12;root++){candidates.push({root,mode:'maior',score:corr(total,rotate(major,root))});candidates.push({root,mode:'menor',score:corr(total,rotate(minor,root))})}
+ candidates.sort((a,b)=>b.score-a.score);let key=candidates[0], second=candidates[1], confidence=Math.max(0,Math.min(99,Math.round(50+(key.score-second.score)*180)));
+ let scaleInts=key.mode==='maior'?[0,2,4,5,7,9,11]:[0,2,3,5,7,8,10];
+ let triads=key.mode==='maior'?[[0,4,7],[2,5,9],[4,7,11],[5,9,0],[7,11,2],[9,0,4],[11,2,5]]:[[0,3,7],[2,5,8],[3,7,10],[5,8,0],[7,10,2],[8,0,3],[10,2,5]];
+ let roman=key.mode==='maior'?['I','ii','iii','IV','V','vi','vii°']:['i','ii°','III','iv','v','VI','VII'];
+ let chords=[];
+ for(let i=0;i<frames.length;i+=Math.max(1,Math.floor(frames.length/100))){let f=frames[i],c=bestChord(f.chroma), name=sharp[c.root]+c.def.suffix;let last=chords[chords.length-1];if(last&&last.name===name)last.end=f.time;else chords.push({name,root:c.root,def:c.def,start:f.time,end:f.time,score:c.score,chroma:f.chroma})}
+ let merged=[];for(let c of chords){if(c.end-c.start<.12&&merged.length){merged[merged.length-1].end=c.end}else merged.push(c)}
+ let notes=total.map((v,i)=>({i,v})).sort((a,b)=>b.v-a.v).filter(x=>x.v>total.reduce((a,b)=>a+b,0)/12*.45).map(x=>names[x.i]);
+ return {key,second,confidence,scaleInts,triads,roman,chords:merged,notes,total,duration:data.duration,frames};
+}
+async function decode(){let C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error('Seu navegador não oferece Web Audio API.');let ctx=new C();let ab=await audioBlob.arrayBuffer();let buf=await ctx.decodeAudioData(ab);await ctx.close();return buf}
+$('analyze').onclick=async()=>{
+ if(!audioBlob)return;let duration=$('audio').duration;
+ $('progress').style.display='block';$('bar').style.width='8%';$('analyze').disabled=true;
+ try{audioBuffer=await decode();$('bar').style.width='35%';let sec=audioBuffer.duration;if(sec<30)throw Error('O áudio precisa ter no mínimo 30 segundos.');if(sec>600)throw Error('O áudio ultrapassa o limite de 10 minutos.');
+ let data=analyzeBuffer(audioBuffer);$('bar').style.width='75%';report=runAnalysis(data);$('bar').style.width='100%';render(report);toast('Análise concluída. Confira as estimativas.');}
+ catch(e){toast(e.message||'Erro ao analisar áudio.');}
+ finally{$('analyze').disabled=false;setTimeout(()=>$('progress').style.display='none',700)}
+};
+function render(r){
+ $('results').style.display='block';$('key').textContent=names[r.key.root]+' '+(r.key.mode==='maior'?'Maior':'Menor');$('keydetail').textContent='Relativo: '+names[(r.key.root+(r.key.mode==='maior'?9:3))%12]+' '+(r.key.mode==='maior'?'menor':'maior');
+ $('mode').textContent=r.key.mode==='maior'?'Maior':'Menor';$('conf').textContent=r.confidence+'%';$('confdetail').textContent='Estimativa heurística · não é probabilidade calibrada';
+ $('scale').innerHTML='';r.triads.forEach((ints,i)=>{let root=(r.key.root+r.scaleInts[i])%12;let typ=ints[1]===4?'':ints[1]===3?'m':'dim';let div=document.createElement('div');div.className='chord';div.innerHTML='<b>'+sharp[root]+typ+'</b><small>'+(r.roman[i])+' GRAU</small>'; $('scale').append(div)});
+ $('chords').innerHTML='';r.chords.slice(0,45).forEach(c=>{let d=document.createElement('div');d.className='chord';d.innerHTML='<b>'+c.name+'</b><small>'+fmt(c.start)+' — '+fmt(c.end)+'</small>';$('chords').append(d)});
+ $('timeline').innerHTML='';let sum=r.chords.reduce((s,c)=>s+Math.max(.1,c.end-c.start),0);r.chords.forEach(c=>{let s=document.createElement('span');s.style.flex=Math.max(.1,c.end-c.start);$('timeline').append(s)});
+ $('notes').innerHTML='';r.notes.forEach(n=>{let d=document.createElement('span');d.className='note';d.textContent=n;$('notes').append(d)});
+ $('details').innerHTML='';r.chords.slice(0,100).forEach(c=>{let tr=document.createElement('tr'),n=c.def.ints.map(i=>sharp[(c.root+i)%12]).join(' · ');tr.innerHTML='<td>'+fmt(c.start)+'</td><td>'+c.name+'</td><td>'+n+'</td><td class="confidence">'+Math.round(c.score*100)+' / índice</td>';$('details').append(tr)});
+ $('results').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function fmt(t){let s=Math.floor(t);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+$('export').onclick=()=>{if(!report)return;let r=report;let textReport=`TONESZ — RELATÓRIO DE ANÁLISE\nTonalidade provável: ${names[r.key.root]} ${r.key.mode}\nConfiança heurística: ${r.confidence}%\nNotas detectadas: ${r.notes.join(', ')}\nAcordes: ${r.chords.map(c=>c.name+' ('+fmt(c.start)+')').join(', ')}\n\nObservação: resultado estimado por análise espectral, sujeito a erros em áudio polifônico.`;let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([textReport],{type:'text/plain'}));a.download='relatorio-tonesz.txt';a.click();URL.revokeObjectURL(a.href)};
+
+// Progressive Web App: instalação em Android/desktop e instruções para iOS.
+let deferredInstallPrompt=null;
+const installBtn=document.getElementById('installBtn');
+const installHelp=document.getElementById('installHelp');
+const installText=document.getElementById('installText');
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredInstallPrompt=event;installBtn.textContent='⬇ INSTALAR APP';});
+window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;installBtn.textContent='✓ APLICATIVO INSTALADO';toast('TonesZ instalado com sucesso!');});
+installBtn.addEventListener('click',async()=>{
+ if(deferredInstallPrompt){deferredInstallPrompt.prompt();const choice=await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;if(choice&&choice.outcome==='accepted')installBtn.textContent='✓ INSTALANDO';return;}
+ const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ const isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
+ if(isStandalone){installText.textContent='O TonesZ já está instalado neste dispositivo.';}
+ else if(isIOS){installText.textContent='No Safari: toque em Compartilhar (ícone de quadrado com seta para cima), role a lista e escolha “Adicionar à Tela de Início”. Depois toque em Adicionar.';}
+ else if(/SamsungBrowser/i.test(navigator.userAgent)){installText.textContent='Samsung Internet: feche esta mensagem, toque no menu ⋮ do navegador e procure “Adicionar página a” ou “Adicionar à tela inicial”. Se essa opção não aparecer, abra o endereço deste site no Google Chrome e use o menu ⋮ > Instalar app. O site precisa estar em HTTPS.';}
+ else if(/Android/i.test(navigator.userAgent)){installText.textContent='Android: feche esta mensagem e abra o menu ⋮ do navegador. Escolha “Instalar app” ou “Adicionar à tela inicial”. Se a opção não aparecer, abra este mesmo endereço no Google Chrome. O site precisa estar em HTTPS e o navegador precisa reconhecer o manifesto e o Service Worker.';}
+ else{installText.textContent='Computador: no Chrome ou Edge, use o ícone de instalação na barra de endereço ou abra o menu do navegador e escolha “Instalar TonesZ”. O site precisa estar em HTTPS.';}
+ installHelp.classList.add('show');
+});
+document.getElementById('closeInstall').addEventListener('click',()=>installHelp.classList.remove('show'));
+installHelp.addEventListener('click',e=>{if(e.target===installHelp)installHelp.classList.remove('show')});
+if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+
+</script></body></html>

@@ -1,0 +1,14 @@
+TONESZ — VERSÃO RESPONSIVA / PWA
+
+O que mudou:
+- Layout adaptado para celulares Android, iPhone/iPad e computadores.
+- Botão “INSTALAR APP” no cabeçalho.
+- Manifesto PWA, ícones e cache para uso offline após a primeira visita.
+- Mantidas as funções originais de importação, gravação, análise e exportação.
+
+IMPORTANTE: para instalar como aplicativo, publique a pasta TonesZ em um endereço HTTPS (por exemplo, Netlify ou GitHub Pages). Abrir index.html diretamente pelo gerenciador de arquivos permite testar parte do app, mas não habilita a instalação PWA nem o microfone em todos os navegadores.
+
+Android/PC: abra o endereço HTTPS no Chrome/Edge e toque em “INSTALAR APP” (ou use a opção Instalar do navegador).
+iPhone/iPad: abra o endereço HTTPS no Safari > Compartilhar > Adicionar à Tela de Início.
+
+A análise de áudio continua sendo uma estimativa heurística local; não é uma transcrição musical profissional.
