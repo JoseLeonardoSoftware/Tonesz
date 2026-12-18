@@ -13,7 +13,7 @@ O microfone exige permissão do navegador e contexto seguro (localhost ou HTTPS)
 ## Recursos incluídos
 - Importação de áudio pelo seletor ou arrastar e soltar.
 - Gravação pelo microfone.
-- Limites de duração: 30 segundos a 10 minutos.
+- Limites de duração: 10 segundos a 10 minutos.
 - Reprodução do áudio.
 - Análise espectral no navegador (Web Audio API).
 - Estimativa de tonalidade maior/menor.
