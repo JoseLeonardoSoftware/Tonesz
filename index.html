@@ -50,7 +50,7 @@ button,input{font:inherit}.btn{min-height:44px;touch-action:manipulation}.instal
 <p class="sub">Envie uma gravação ou registre um trecho musical. O TonesZ analisa frequências, notas, acordes e estima a tonalidade e o campo harmônico da composição.</p>
 <div class="topgrid">
 <section class="panel">
-<div class="panelhead"><h2>01 / Entrada de áudio</h2><span class="mini">30 SEG — 10 MIN</span></div>
+<div class="panelhead"><h2>01 / Entrada de áudio</h2><span class="mini">10 SEG — 10 MIN</span></div>
 <div class="drop" id="drop">
 <div class="uploadicon">⇧</div><strong>Arraste seu áudio para cá</strong><p>ou selecione um arquivo do seu dispositivo</p>
 <div class="actions"><button class="btn primary" id="choose">IMPORTAR ÁUDIO</button><input id="file" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac,.flac" hidden></div>
@@ -152,7 +152,7 @@ async function decode(){let C=window.AudioContext||window.webkitAudioContext;if(
 $('analyze').onclick=async()=>{
  if(!audioBlob)return;let duration=$('audio').duration;
  $('progress').style.display='block';$('bar').style.width='8%';$('analyze').disabled=true;
- try{audioBuffer=await decode();$('bar').style.width='35%';let sec=audioBuffer.duration;if(sec<30)throw Error('O áudio precisa ter no mínimo 30 segundos.');if(sec>600)throw Error('O áudio ultrapassa o limite de 10 minutos.');
+ try{audioBuffer=await decode();$('bar').style.width='35%';let sec=audioBuffer.duration;if(sec<10)throw Error('O áudio precisa ter no mínimo 10 segundos.');if(sec>600)throw Error('O áudio ultrapassa o limite de 10 minutos.');
  let data=analyzeBuffer(audioBuffer);$('bar').style.width='75%';report=runAnalysis(data);$('bar').style.width='100%';render(report);toast('Análise concluída. Confira as estimativas.');}
  catch(e){toast(e.message||'Erro ao analisar áudio.');}
  finally{$('analyze').disabled=false;setTimeout(()=>$('progress').style.display='none',700)}
